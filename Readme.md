@@ -21,6 +21,7 @@ to provide some kind of connection between these information sources.
 
 - A guided form for submitting infoscreen content with basic file verification
 - A list view for current/all infoscreen content with json export functionality
+- A json API for infoscreen players: `/infoscreen/api/content/?screen=<name>`
 - German translation
 - OpenID/OAuth2 authentication
 

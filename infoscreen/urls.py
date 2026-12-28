@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index_view, name='infoscreen_index'),
+    path('api/content/', views.content_api, name='infoscreen_content_api'),
     path('new-content/', views.new_content_form,
          name='infoscreen_new_content'),
 ]
