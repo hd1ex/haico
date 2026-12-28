@@ -15,7 +15,7 @@ RUN adduser -D -g "$SERVER_USER" "$SERVER_USER"
 RUN set -e; \
     apk update; \
     apk add gcc libc-dev linux-headers pcre-dev gettext libffi-dev \
-        openssl-dev
+        openssl-dev ffmpeg
 
 RUN python -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
