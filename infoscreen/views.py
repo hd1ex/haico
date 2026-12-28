@@ -3,7 +3,7 @@ from datetime import datetime
 
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_protect
 
@@ -39,6 +39,28 @@ def index_view(request: HttpRequest) -> HttpResponse:
 
     context = {'table': table, 'show_all': show_all}
     return render(request, 'infoscreen/index_table_view.html', context)
+
+
+def content_api(request: HttpRequest) -> JsonResponse:
+    """
+    Return the currently displayed content for infoscreen players as json.
+    The result can be limited to one screen: ?screen=<name>
+    """
+    content = InfoscreenContent.query_currently_displayed()
+
+    screen = request.GET.get('screen')
+    if screen:
+        content = content.filter(screens__name=screen)
+
+    return JsonResponse({'content': [{
+        'id': c.id,
+        'title': c.title,
+        'file_url': c.file_url,
+        'valid_from': c.valid_from,
+        'valid_until': c.valid_until,
+        'screens': [s.name for s in c.screens.all()],
+    } for c in content.order_by('submission_time')
+                      .prefetch_related('screens')]})
 
 
 @csrf_protect
