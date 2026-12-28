@@ -20,6 +20,7 @@ to provide some kind of connection between these information sources.
 ### Currently implemented
 
 - A guided form for submitting infoscreen content with basic file verification
+- Conversion of uploaded videos to H.264, which infoscreen players can decode
 - A list view for current/all infoscreen content with json export functionality
 - German translation
 - OpenID/OAuth2 authentication

@@ -18,6 +18,7 @@ from haico.util import send_email_to_staff
 from . import util
 from .models import Infoscreen, InfoscreenContent
 from .util import verify_infoscreen_file
+from .video import is_video, start_video_conversion
 
 
 class DateInput(forms.DateInput):
@@ -92,6 +93,9 @@ class NewInfoscreenContentForm(forms.Form):
         content.save()
         content.screens.set(screens)
         content.save()
+
+        if is_video(url):
+            start_video_conversion()
 
         messages.add_message(
             request, messages.SUCCESS,
